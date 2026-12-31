@@ -2,127 +2,423 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Newflyer News</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newflyer | Aviation News</title>
 <style>
+* { box-sizing:border-box }
 body {
-  font-family: Arial, sans-serif;
-  background: #f1f4f8;
-  margin: 0;
-  color: #17243a;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f5f8;
+  color:#17263b;
 }
 header {
-  background: #102c50;
-  color: white;
-  padding: 22px;
-  text-align: center;
+  background:#102c50;
+  color:white;
+  padding:24px;
+  text-align:center;
 }
-main {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 20px;
+header h1 { margin:0; letter-spacing:3px }
+nav {
+  background:#fff;
+  padding:14px;
+  text-align:center;
+  border-bottom:1px solid #ddd;
 }
+main { max-width:850px; margin:25px auto; padding:15px }
 .card {
-  background: white;
-  padding: 20px;
-  margin-bottom: 15px;
-  border-radius: 12px;
+  background:white;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 2px 9px #0000000d;
 }
-input, textarea, button {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0;
-  box-sizing: border-box;
+input,textarea,button {
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid #ccd3dd;
+  border-radius:6px;
+  font:inherit;
 }
+textarea { min-height:130px }
 button {
-  background: #1765b1;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
+  background:#1765b1;
+  color:white;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
 }
-.hidden { display: none; }
+button.secondary { background:#536477 }
+button.danger { background:#a83232 }
+.article {
+  padding:15px 0;
+  border-bottom:1px solid #ddd;
+}
+.article h3 { margin-bottom:7px }
+.hidden { display:none }
+#adminLink {
+  display:block;
+  text-align:center;
+  margin:35px;
+  color:#8994a2;
+  font-size:12px;
+  text-decoration:none;
+}
+#message { color:#a83232 }
 </style>
 </head>
 <body>
 
 <header>
   <h1>NEWFLYER</h1>
-  <p>Your aviation news source.</p>
+  <p>Bringing Aviation News to the World.</p>
 </header>
 
+<nav>
+  <span id="status">Welcome to Newflyer</span>
+  <button id="logout" class="secondary hidden"
+    onclick="logout()">Log out</button>
+</nav>
+
 <main>
-  <div class="card">
-    <h2>Latest News</h2>
-    <div id="news"></div>
-  </div>
 
-  <div class="card">
-    <h2>Administrator Login</h2>
-    <input id="email" type="email"
-      placeholder="Administrator email">
-    <input id="code" type="password"
-      placeholder="Private admin code">
-    <button onclick="login()">Sign in</button>
-    <p id="message"></p>
-  </div>
+<section class="card">
+  <h2>Latest Aviation News</h2>
+  <p id="counter"></p>
+  <div id="articles"></div>
+</section>
 
-  <div class="card hidden" id="dashboard">
-    <h2>News Management</h2>
-    <input id="headline" placeholder="News headline">
-    <textarea id="story"
-      placeholder="Write your news article"></textarea>
-    <button onclick="publish()">Publish News</button>
-    <button onclick="logout()">Log out</button>
-  </div>
+<section class="card hidden" id="join">
+  <h2>Enjoying Newflyer?</h2>
+  <p>You've read your 2 free articles!</p>
+  <p>Create a FREE account to unlock unlimited aviation news.</p>
+  <button onclick="showAccount('register')">
+    Create Free Account
+  </button>
+  <button class="secondary" onclick="showAccount('login')">
+    Already have an account? Log in
+  </button>
+</section>
+
+<section class="card hidden" id="account">
+  <h2 id="accountTitle">Create an account</h2>
+  <input id="userEmail" type="email" placeholder="Email address">
+  <input id="userPassword" type="password" placeholder="Password">
+  <button onclick="accountAction()">Continue</button>
+  <button class="secondary" onclick="hideAccount()">Cancel</button>
+  <p id="accountMessage"></p>
+</section>
+
+<section class="card hidden" id="adminLogin">
+  <h2>Administrator Access</h2>
+  <input id="adminCode" type="password"
+    placeholder="Enter Admin Code">
+  <button onclick="adminLoginAction()">Unlock Dashboard</button>
+  <p id="adminMessage"></p>
+</section>
+
+<section class="card hidden" id="dashboard">
+  <h2>Newflyer Administration</h2>
+  <p>Welcome, Administrator.</p>
+
+  <h3>Write an Article</h3>
+  <input id="headline" placeholder="Article headline">
+  <input id="category" placeholder="Category (Airlines, Airports...)">
+  <textarea id="story" placeholder="Write your article here..."></textarea>
+
+  <button onclick="saveArticle()">Publish Article</button>
+  <button class="secondary" onclick="clearEditor()">New Article</button>
+
+  <h3>Manage Published Articles</h3>
+  <div id="manageArticles"></div>
+
+  <button class="danger" onclick="adminLogout()">Close Admin Session</button>
+</section>
+
 </main>
 
+<a href="#" id="adminLink">Admin Code</a>
+
 <script>
-// DEMO ONLY: Never deploy a secret in browser code.
+// PROTOTYPE ONLY. Move authentication and admin
+// authorization to a secure server before launch.
+
 const ADMIN_CODE = "NF-ADMIN-7XQ9-K4P2-M8Z6";
-const ADMIN_EMAIL = "YOUR_EMAIL@example.com";
 
-function login() {
-  const email = document.getElementById("email").value;
-  const code = document.getElementById("code").value;
+let articles = JSON.parse(
+  localStorage.getItem("nf_articles") || "[]"
+);
 
-  if (email === ADMIN_EMAIL && code === ADMIN_CODE) {
-    document.getElementById("dashboard")
-      .classList.remove("hidden");
-    document.getElementById("message").textContent =
-      "Administrator access granted!";
+let accounts = JSON.parse(
+  localStorage.getItem("nf_accounts") || "[]"
+);
+
+let currentUser = null;
+let isAdmin = false;
+let editingId = null;
+let mode = "register";
+
+if (!articles.length) {
+  articles = [
+    {
+      id:1,
+      headline:"Welcome to Newflyer!",
+      category:"Newflyer",
+      story:"Welcome to your new aviation news destination. Stay tuned for airline updates, aircraft news and aviation developments."
+    },
+    {
+      id:2,
+      headline:"The Future of Aviation",
+      category:"Aviation",
+      story:"The aviation industry continues to develop with new aircraft, technology and exciting airline developments."
+    }
+  ];
+  storeArticles();
+}
+
+function storeArticles() {
+  localStorage.setItem("nf_articles",JSON.stringify(articles));
+}
+
+function show(id) {
+  document.getElementById(id).classList.remove("hidden");
+}
+function hide(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+function showAccount(type) {
+  mode = type;
+  document.getElementById("accountTitle").textContent =
+    type === "register" ? "Create a free account" : "Welcome back";
+  document.getElementById("accountMessage").textContent = "";
+  show("account");
+}
+
+function hideAccount() { hide("account"); }
+
+function accountAction() {
+  const email = document.getElementById("userEmail").value.trim().toLowerCase();
+  const password = document.getElementById("userPassword").value;
+  const message = document.getElementById("accountMessage");
+
+  if (!email || password.length < 8) {
+    message.textContent = "Enter an email and password of at least 8 characters.";
+    return;
+  }
+
+  if (mode === "register") {
+    if (accounts.some(a => a.email === email)) {
+      message.textContent = "Account already exists. Please log in.";
+      return;
+    }
+
+    accounts.push({email,password});
+    localStorage.setItem("nf_accounts",JSON.stringify(accounts));
   } else {
-    document.getElementById("message").textContent =
-      "Access denied.";
+    const match = accounts.find(
+      a => a.email === email && a.password === password
+    );
+    if (!match) {
+      message.textContent = "Incorrect email or password.";
+      return;
+    }
+  }
+
+  currentUser = email;
+  sessionStorage.setItem("nf_user",email);
+  hide("account");
+  update();
+}
+
+function adminLoginAction() {
+  if (document.getElementById("adminCode").value === ADMIN_CODE) {
+    isAdmin = true;
+    hide("adminLogin");
+    show("dashboard");
+    renderManager();
+  } else {
+    document.getElementById("adminMessage").textContent =
+      "Incorrect administrator code.";
   }
 }
 
-function publish() {
-  const headline =
-    document.getElementById("headline").value;
-  const story =
-    document.getElementById("story").value;
+function logout() {
+  currentUser = null;
+  sessionStorage.removeItem("nf_user");
+  update();
+}
 
-  if (!headline.trim() || !story.trim()) return;
+function adminLogout() {
+  isAdmin = false;
+  hide("dashboard");
+  document.getElementById("adminCode").value = "";
+  update();
+}
 
-  const article = document.createElement("article");
-  const title = document.createElement("h3");
-  const content = document.createElement("p");
+function readCount() {
+  return Number(localStorage.getItem("nf_reads") || 0);
+}
 
-  title.textContent = headline;
-  content.textContent = story;
+function openArticle(id) {
+  if (!currentUser && readCount() >= 2) {
+    show("join");
+    return;
+  }
 
-  article.append(title, content);
-  document.getElementById("news").prepend(article);
+  const article = articles.find(a => a.id === id);
+  if (!article) return;
 
+  if (!currentUser) {
+    localStorage.setItem("nf_reads",readCount()+1);
+  }
+
+  const w = window.open("", "_blank");
+  if (!w) {
+    alert("Please allow pop-ups to read articles.");
+    return;
+  }
+
+  const safeTitle = document.createElement("h1");
+  safeTitle.textContent = article.headline;
+  const safeCategory = document.createElement("p");
+  safeCategory.textContent = article.category;
+  const safeStory = document.createElement("p");
+  safeStory.style.whiteSpace = "pre-wrap";
+  safeStory.textContent = article.story;
+  w.document.title = article.headline;
+  w.document.body.style.cssText =
+    "font-family:Arial;max-width:750px;margin:50px auto;padding:20px";
+  w.document.body.append(safeTitle,safeCategory,safeStory);
+
+  update();
+}
+
+function renderArticles() {
+  const area = document.getElementById("articles");
+  area.replaceChildren();
+
+  articles.forEach(a => {
+    const item = document.createElement("div");
+    item.className = "article";
+    const title = document.createElement("h3");
+    title.textContent = a.headline;
+    const category = document.createElement("small");
+    category.textContent = a.category;
+    const button = document.createElement("button");
+    button.textContent = "Read Article";
+    button.onclick = () => openArticle(a.id);
+    item.append(title,category,button);
+    area.append(item);
+  });
+}
+
+function saveArticle() {
+  const headline = document.getElementById("headline").value.trim();
+  const category = document.getElementById("category").value.trim();
+  const story = document.getElementById("story").value.trim();
+
+  if (!headline || !story) {
+    alert("Please enter a headline and article.");
+    return;
+  }
+
+  if (editingId !== null) {
+    const article = articles.find(a => a.id === editingId);
+    article.headline = headline;
+    article.category = category || "Aviation";
+    article.story = story;
+  } else {
+    articles.unshift({
+      id:Date.now(),
+      headline,
+      category:category || "Aviation",
+      story
+    });
+  }
+
+  storeArticles();
+  clearEditor();
+  renderArticles();
+  renderManager();
+}
+
+function editArticle(id) {
+  const a = articles.find(x => x.id === id);
+  editingId = id;
+  document.getElementById("headline").value = a.headline;
+  document.getElementById("category").value = a.category;
+  document.getElementById("story").value = a.story;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+function deleteArticle(id) {
+  if (!confirm("Delete this article?")) return;
+  articles = articles.filter(a => a.id !== id);
+  storeArticles();
+  renderArticles();
+  renderManager();
+}
+
+function clearEditor() {
+  editingId = null;
   document.getElementById("headline").value = "";
+  document.getElementById("category").value = "";
   document.getElementById("story").value = "";
 }
 
-function logout() {
-  document.getElementById("dashboard")
-    .classList.add("hidden");
+function renderManager() {
+  const area = document.getElementById("manageArticles");
+  area.replaceChildren();
+
+  articles.forEach(a => {
+    const item = document.createElement("div");
+    item.className = "article";
+    const title = document.createElement("strong");
+    title.textContent = a.headline;
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = () => editArticle(a.id);
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "danger";
+    del.onclick = () => deleteArticle(a.id);
+    item.append(title,edit,del);
+    area.append(item);
+  });
 }
+
+function update() {
+  document.getElementById("status").textContent =
+    currentUser ? "Logged in: " + currentUser : "Welcome to Newflyer";
+
+  document.getElementById("counter").textContent =
+    currentUser ? "Unlimited member access" :
+    "Free articles read: " + Math.min(readCount(),2) + " / 2";
+
+  if (!currentUser && readCount() >= 2) show("join");
+  else hide("join");
+
+  if (currentUser) hide("account");
+
+  if (currentUser) show("logout");
+  else hide("logout");
+
+  renderArticles();
+}
+
+document.getElementById("adminLink").onclick = e => {
+  e.preventDefault();
+  show("adminLogin");
+  document.getElementById("adminCode").focus();
+};
+
+currentUser = sessionStorage.getItem("nf_user");
+if (currentUser && !accounts.some(a => a.email === currentUser)) {
+  currentUser = null;
+}
+update();
 </script>
 </body>
 </html>
