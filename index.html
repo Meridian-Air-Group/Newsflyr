@@ -1,423 +1,569 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEWFLYER | Aviation News</title>
-<meta name="description" content="The latest aviation news, airline updates, aircraft developments and industry coverage.">
-<style>
-:root{
-  --navy:#071426;
-  --navy2:#0c2039;
-  --blue:#168cff;
-  --cyan:#39d5ff;
-  --paper:#f3f6fa;
-  --ink:#101c2d;
-  --muted:#718096;
-  --line:#e1e7ef;
-  --white:#fff;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.topline{height:5px;background:linear-gradient(90deg,#0879ed,#3bd8ff,#0879ed)}
-header{background:var(--navy);color:white}
-.header-inner{max-width:1280px;margin:auto;padding:22px 24px 17px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-weight:950;font-size:35px;letter-spacing:-2px}
-.brand span{color:var(--cyan)}
-.brand small{display:block;font-size:9px;letter-spacing:4px;color:#9cb4d0;font-weight:700;margin-top:2px}
-.header-right{display:flex;align-items:center;gap:12px}
-.header-right button,.nav button{border:0}
-.signin{background:#173452;color:white;border:1px solid #35516e!important;border-radius:7px;padding:10px 16px;font-weight:700}
-.join{background:var(--blue);color:white;border-radius:7px;padding:11px 16px;font-weight:800}
-.nav-wrap{border-top:1px solid #203750;background:#0a1a2d}
-nav{max-width:1280px;margin:auto;padding:0 24px;display:flex;align-items:center;gap:5px;overflow:auto}
-nav button{background:transparent;color:#c7d5e5;padding:15px 14px;font-weight:750;font-size:12px;white-space:nowrap}
-nav button.active,nav button:hover{color:white;background:#173452}
-.breaking{background:#eaf4ff;border-bottom:1px solid #cfe4fb}
-.breaking-inner{max-width:1280px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 24px;font-size:12px}
-.breaking-label{background:#0879ed;color:white;padding:7px 10px;font-weight:900;letter-spacing:1px;border-radius:3px;white-space:nowrap}
-.ticker{overflow:hidden;white-space:nowrap;color:#29415e;font-weight:700}
-.ticker span{display:inline-block;animation:scroll 24s linear infinite}
-@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-main{max-width:1280px;margin:30px auto;padding:0 24px}
-.section-kicker{font-size:11px;font-weight:900;letter-spacing:2px;color:#0879ed;text-transform:uppercase;margin-bottom:10px}
-.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
-.hero-main{position:relative;min-height:450px;border-radius:12px;overflow:hidden;background:#132b45;color:white;display:flex;align-items:end}
-.hero-main img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
-.hero-main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,12,25,.94),rgba(3,12,25,.04) 75%)}
-.hero-copy{position:relative;z-index:1;padding:34px;max-width:700px}
-.tag{display:inline-block;background:var(--blue);color:white;padding:6px 9px;border-radius:3px;font-size:10px;letter-spacing:1px;font-weight:900;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,4vw,49px);line-height:1.06;letter-spacing:-1.7px;margin:15px 0}
-.hero-copy p{color:#d7e5f4;line-height:1.6;max-width:580px}
-.meta{font-size:11px;color:#a9bdd2;font-weight:700}
-.hero-side{display:flex;flex-direction:column;gap:18px}
-.side-story{position:relative;flex:1;min-height:210px;border-radius:12px;overflow:hidden;background:#173452;color:white}
-.side-story img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-.side-story:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,12,25,.92),transparent 85%)}
-.side-copy{position:absolute;bottom:0;z-index:1;padding:20px}
-.side-copy h2{font-size:21px;line-height:1.2;margin:9px 0}
-.content-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;margin-top:40px}
-.section-head{display:flex;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
-.section-head h2{margin:0;font-size:25px;letter-spacing:-.7px}
-.section-head span{font-size:11px;color:var(--muted);font-weight:800}
-.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.story{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:.2s;cursor:pointer}
-.story:hover{transform:translateY(-3px);box-shadow:0 12px 28px #102c4b12}
-.story img{width:100%;height:185px;object-fit:cover;display:block;background:#dce7f2}
-.story-body{padding:17px}
-.story-body h3{font-size:19px;line-height:1.25;margin:10px 0}
-.story-body p{font-size:13px;color:#617086;line-height:1.55}
-.story-meta{font-size:10px;color:#8794a5;font-weight:800;margin-top:15px}
-.category{font-size:10px;color:#0879ed;font-weight:900;letter-spacing:1px;text-transform:uppercase}
-.sidebar-card{background:white;border:1px solid var(--line);border-radius:9px;padding:20px;margin-bottom:18px}
-.sidebar-card h3{margin:0 0 17px;font-size:16px}
-.trend{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.trend strong{font-size:20px;color:#168cff}
-.trend div{font-size:13px;font-weight:750;line-height:1.4}
-.newsletter{background:var(--navy);color:white}
-.newsletter p{font-size:12px;line-height:1.5;color:#b8c9dc}
-.newsletter input{width:100%;padding:12px;border:0;border-radius:5px;margin:8px 0}
-.newsletter button{width:100%;padding:12px;background:var(--blue);border:0;color:white;border-radius:5px;font-weight:800}
-.searchbar{display:flex;gap:10px;margin:0 0 20px}
-.searchbar input{width:100%;padding:13px;border:1px solid var(--line);border-radius:7px;background:white}
-footer{margin-top:55px;background:#06101e;color:#9aacc1;padding:35px 24px}
-.footer-inner{max-width:1280px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-brand{font-size:25px;font-weight:950;color:white}
-.footer-brand span{color:var(--cyan)}
-.modal-bg{display:none;position:fixed;z-index:20;inset:0;background:#020b18c9;align-items:center;justify-content:center;padding:18px}
-.modal-bg.show{display:flex}
-.modal{background:white;width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:12px;padding:26px;box-shadow:0 25px 90px #0005}
-.modal h2{margin:0 0 8px}
-.modal p{color:#65758a;font-size:13px;line-height:1.5}
-.modal input,.modal textarea,.modal select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #d7e0eb;border-radius:6px;background:white}
-.modal textarea{min-height:110px;resize:vertical}
-.primary{background:var(--blue);color:white;border:0;border-radius:6px;padding:12px 16px;font-weight:850}
-.secondary{background:#eaf1f8;color:#19314b;border:0;border-radius:6px;padding:12px 16px;font-weight:800}
-.close{float:right;border:0;background:#edf2f7;border-radius:50%;width:32px;height:32px;font-size:18px}
-.admin-panel{display:none;background:#0a1a2d;color:white;min-height:100vh;padding:25px}
-.admin-panel.show{display:block}
-.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #29425d;padding-bottom:20px}
-.admin-top h1{margin:0}
-.admin-content{max-width:1000px;margin:30px auto}
-.admin-box{background:#112943;border:1px solid #29425d;border-radius:10px;padding:22px;margin:18px 0}
-.admin-box input,.admin-box textarea,.admin-box select{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #35516e;background:#071a2e;color:white;border-radius:6px}
-.admin-box textarea{min-height:120px}
-.admin-box label{font-size:12px;font-weight:800;color:#b9d0e7}
-.admin-list-item{padding:14px 0;border-bottom:1px solid #29425d;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.admin-list-item button{padding:7px 10px;border:0;border-radius:5px}
-.article-view{display:none;background:white;position:fixed;z-index:15;inset:0;overflow:auto}
-.article-view.show{display:block}
-.article-head{background:var(--navy);color:white;padding:18px max(24px,calc((100vw - 900px)/2))}
-.article-content{max-width:850px;margin:35px auto;padding:0 24px}
-.article-content img{width:100%;max-height:440px;object-fit:cover;border-radius:10px}
-.article-content h1{font-size:clamp(30px,5vw,48px);line-height:1.08}
-.article-content p{font-size:17px;line-height:1.85;color:#34465b}
-.notice{background:#fff4d9;border:1px solid #f2d28a;padding:13px;border-radius:7px;font-size:12px;color:#694d0c;margin-top:15px}
-.empty{background:white;padding:30px;border-radius:8px;color:#718096;text-align:center}
-@media(max-width:850px){
- .hero{grid-template-columns:1fr}.hero-main{min-height:400px}.hero-side{display:grid;grid-template-columns:1fr 1fr}
- .content-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-}
-@media(max-width:560px){
- .header-inner{padding:18px 15px}.brand{font-size:29px}.header-right{gap:6px}
- .signin,.join{padding:9px;font-size:11px}
- main{padding:0 14px;margin-top:20px}.hero-main{min-height:390px}
- .hero-copy{padding:22px}.hero-side{grid-template-columns:1fr}
- .side-story{min-height:180px}.story-grid{grid-template-columns:1fr}
- .sidebar{display:block}.breaking-inner{padding:10px 14px}
-}
-</style>
-</head>
-<body>
-<div id="site">
-<div class="topline"></div>
-<header>
- <div class="header-inner">
-  <a href="#" class="brand">NEW<span>FLYER</span><small>THE WORLD OF AVIATION</small></a>
-  <div class="header-right">
-   <button class="signin" onclick="openModal('loginModal')">SIGN IN</button>
-   <button class="join" onclick="openModal('signupModal')">CREATE ACCOUNT</button>
-  </div>
- </div>
- <div class="nav-wrap">
-  <nav id="nav">
-   <button class="active" onclick="filterNews('All',this)">TOP STORIES</button>
-   <button onclick="filterNews('Airlines',this)">AIRLINES</button>
-   <button onclick="filterNews('Aircraft',this)">AIRCRAFT</button>
-   <button onclick="filterNews('Industry',this)">INDUSTRY</button>
-   <button onclick="filterNews('Safety',this)">SAFETY</button>
-   <button onclick="filterNews('Travel',this)">TRAVEL</button>
-  </nav>
- </div>
-</header>
-<div class="breaking">
- <div class="breaking-inner">
-  <span class="breaking-label">LATEST</span>
-  <div class="ticker"><span id="tickerText">NEWFLYER — Your aviation news desk. Follow the latest developments from across the aviation world.</span></div>
- </div>
-</div>
-<main>
- <div class="section-kicker">THE NEWFLYER NEWSROOM / DAILY COVERAGE</div>
- <section class="hero">
-  <div class="hero-main" id="heroMain">
-   <img id="heroImage" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85" alt="Passenger aircraft in flight">
-   <div class="hero-copy">
-    <span class="tag" id="heroTag">FEATURED REPORT</span>
-    <h1 id="heroTitle">Aviation is always moving. Stay ahead of the story.</h1>
-    <p id="heroDescription">Your destination for airline news, aircraft developments and the stories shaping the skies.</p>
-    <div class="meta" id="heroMeta">NEWFLYER EDITORIAL DESK · FEATURED</div>
-    <button class="join" style="margin-top:18px" onclick="openFeatured()">READ THE STORY →</button>
-   </div>
-  </div>
-  <div class="hero-side">
-   <div class="side-story">
-    <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=800&q=80" alt="Airliner">
-    <div class="side-copy"><span class="tag">AIRLINES</span><h2>Inside the changing airline landscape</h2></div>
-   </div>
-   <div class="side-story">
-    <img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=800&q=80" alt="Aircraft">
-    <div class="side-copy"><span class="tag">AIRCRAFT</span><h2>Aircraft technology and the next generation</h2></div>
-   </div>
-  </div>
- </section>
- <div class="content-layout">
-  <section>
-   <div class="section-head"><h2 id="sectionTitle">Latest Aviation News</h2><span id="storyCount">THE NEWS DESK</span></div>
-   <div class="searchbar"><input id="searchInput" placeholder="Search aviation stories..." oninput="renderStories()"></div>
-   <div class="story-grid" id="storyGrid"></div>
-  </section>
-  <aside class="sidebar">
-   <div class="sidebar-card">
-    <h3>THE DAILY BRIEFING</h3>
-    <div id="trendingList">
-     <div class="trend"><strong>01</strong><div>Airline industry developments</div></div>
-     <div class="trend"><strong>02</strong><div>Aircraft and technology updates</div></div>
-     <div class="trend"><strong>03</strong><div>Air travel around the world</div></div>
-    </div>
-   </div>
-   <div class="sidebar-card newsletter">
-    <h3>THE NEWFLYER UPDATE</h3>
-    <p>Get the latest aviation headlines and newsroom updates.</p>
-    <input id="newsletterEmail" type="email" placeholder="Your email address">
-    <button onclick="subscribe()">SUBSCRIBE →</button>
-    <p id="newsletterMessage"></p>
-   </div>
-   <div class="sidebar-card">
-    <h3>ABOUT NEWFLYER</h3>
-    <p style="font-size:13px;line-height:1.6;color:#66758a">Independent aviation coverage, airline developments, aircraft news and stories from across the industry.</p>
-    <div class="category">INFORMING AVIATION ENTHUSIASTS</div>
-   </div>
-  </aside>
- </div>
-</main>
-<footer>
- <div class="footer-inner">
-  <div><div class="footer-brand">NEW<span>FLYER</span></div><p style="font-size:12px">The world of aviation, covered.</p></div>
-  <div style="font-size:12px;line-height:2">TOP STORIES · AIRLINES · AIRCRAFT · INDUSTRY<br>© 2026 NEWFLYER. All rights reserved.</div>
- </div>
-</footer>
-</div>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWFLYER — Global Aviation News & Intelligence</title>
+  <meta name="description" content="NEWFLYER is the premier global aviation news platform covering Airlines, Aircraft, Industry, Safety, and Travel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --navy: #0b192c;
+      --navy-light: #1e3a5f;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --breaking: #dc2626;
+      --gold: #d97706;
+      --success: #059669;
+      --warning: #ea580c;
+      --radius: 10px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+    }
 
-<div class="modal-bg" id="loginModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('loginModal')">×</button>
-  <div class="section-kicker">WELCOME BACK</div><h2>Sign in to Newflyer</h2>
-  <p>Sign-in is currently a local demo. A real account system needs a secure authentication service.</p>
-  <input id="loginEmail" type="email" placeholder="Email address">
-  <input id="loginPassword" type="password" placeholder="Password">
-  <button class="primary" onclick="demoLogin()">SIGN IN</button>
-  <p id="loginMessage"></p>
- </div>
-</div>
-<div class="modal-bg" id="signupModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('signupModal')">×</button>
-  <div class="section-kicker">JOIN THE COMMUNITY</div><h2>Create your free account</h2>
-  <p>Enjoy the Newflyer reading experience. This demo does not create a real account.</p>
-  <input id="signupName" placeholder="Your name">
-  <input id="signupEmail" type="email" placeholder="Email address">
-  <input id="signupPassword" type="password" placeholder="Create a password">
-  <button class="primary" onclick="demoSignup()">CREATE FREE ACCOUNT</button>
-  <p id="signupMessage"></p>
- </div>
-</div>
-<div class="modal-bg" id="adminLoginModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('adminLoginModal')">×</button>
-  <div class="section-kicker">RESTRICTED ACCESS</div><h2>Newsroom access</h2>
-  <p>Authorized Newflyer administrators only.</p>
-  <input id="adminCodeInput" type="password" placeholder="Enter admin access code">
-  <button class="primary" onclick="adminLogin()">ENTER NEWSROOM →</button>
-  <p id="adminLoginMessage"></p>
-  <div class="notice">This is a front-end demonstration. Do not publish real administrator codes in a public website.</div>
- </div>
-</div>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-<div class="article-view" id="articleView">
- <div class="article-head">
-  <button class="secondary" onclick="closeArticle()">← BACK TO NEWFLYER</button>
-  <span style="float:right;font-weight:900;letter-spacing:2px">NEWFLYER</span>
- </div>
- <div class="article-content" id="articleContent"></div>
-</div>
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; display: block; object-fit: cover; }
 
-<div class="admin-panel" id="adminPanel">
- <div class="admin-top">
-  <div><div class="brand">NEW<span>FLYER</span><small>NEWSROOM CONTROL CENTER</small></div></div>
-  <div><button class="secondary" onclick="exitAdmin()">VIEW WEBSITE</button></div>
- </div>
- <div class="admin-content">
-  <div class="section-kicker" style="color:#49c7ff">EDITORIAL MANAGEMENT</div>
-  <h1>Good day, newsroom.</h1>
-  <p style="color:#a9bdd2">Create, edit and manage Newflyer stories from one place.</p>
-  <div class="admin-box">
-   <h2 id="editorHeading">Publish a new story</h2>
-   <label>ARTICLE HEADLINE</label><input id="articleTitle" placeholder="Enter a clear headline">
-   <label>CATEGORY</label>
-   <select id="articleCategory"><option>Airlines</option><option>Aircraft</option><option>Industry</option><option>Safety</option><option>Travel</option></select>
-   <label>SHORT DESCRIPTION</label><textarea id="articleSummary" placeholder="Write a short summary for the homepage..."></textarea>
-   <label>ARTICLE BODY</label><textarea id="articleBody" placeholder="Write your full article here..."></textarea>
-   <label>PHOTO URL (OPTIONAL)</label><input id="articleImage" placeholder="https://example.com/photo.jpg">
-   <label><input id="featureCheck" type="checkbox" style="width:auto"> Feature this story on the homepage</label><br><br>
-   <button class="primary" onclick="publishArticle()">PUBLISH STORY</button>
-   <button class="secondary" onclick="clearEditor()">CLEAR FORM</button>
-   <p id="publishMessage"></p>
-  </div>
-  <div class="admin-box">
-   <h2>Published stories</h2>
-   <div id="adminArticleList"></div>
-  </div>
-  <div class="admin-box">
-   <h2>Editorial standards</h2>
-   <p style="color:#bdd0e3;font-size:13px;line-height:1.6">Publish aviation-related reporting only. Verify claims before publication. Do not publish unverified safety allegations, private personal information, or misleading headlines. This prototype does not include automated AI review or enforce a secure three-strike policy.</p>
-  </div>
- </div>
-</div>
+    /* Breaking News Ticker */
+    .ticker-bar {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ticker-label {
+      background: var(--breaking);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 2;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .ticker-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #fff;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+    .ticker-track-wrap { overflow: hidden; flex: 1; white-space: nowrap; }
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 34s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item { display: inline-block; margin-right: 48px; color: #e2e8f0; cursor: pointer; }
+    .ticker-item:hover { color: #38bdf8; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
 
-<script>
-const starterArticles=[
-{id:1,title:"The aviation industry continues to evolve",category:"Industry",summary:"A look at the developments, decisions and trends shaping commercial aviation.",body:"Commercial aviation is constantly changing. Airlines, airports, manufacturers and regulators all play a role in shaping how people and goods move around the world.\\n\\nThis Newflyer editorial feature introduces some of the major themes worth following across the industry. Future updates will bring more detailed reporting and verified information.",image:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85",date:"December 31, 2026",featured:true},
-{id:2,title:"A closer look at modern passenger aircraft",category:"Aircraft",summary:"Aircraft design continues to balance performance, comfort and operational needs.",body:"Modern passenger aircraft are designed around a wide range of priorities, including efficiency, passenger comfort, reliability and airline operating requirements.\\n\\nNewflyer will continue following aircraft developments and the technologies influencing the future of flight.",image:"https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1000&q=85",date:"December 31, 2026"},
-{id:3,title:"Airlines and the future of global travel",category:"Airlines",summary:"Airline networks connect communities, businesses and destinations around the world.",body:"Airline networks are always adapting to passenger demand, airport capacity and changing market conditions.\\n\\nOur coverage follows airline announcements and developments from across the aviation world.",image:"https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1000&q=85",date:"December 30, 2026"},
-{id:4,title:"How airports keep the world connected",category:"Travel",summary:"Airports are important links in the international transportation network.",body:"Airports bring together airlines, passengers, airport teams and many other services. Their work supports tourism, trade and connections between communities.",image:"https://images.unsplash.com/photo-1517400508447-f8dd518b86db?auto=format&fit=crop&w=1000&q=85",date:"December 29, 2026"},
-{id:5,title:"Aviation safety and the importance of learning",category:"Safety",summary:"Safety reporting, investigation and lessons learned remain central to aviation.",body:"Aviation safety relies on careful procedures, training, reporting and continuous improvement. Investigations help identify contributing factors and recommend ways to reduce future risk.\\n\\nNewflyer aims to cover safety topics respectfully and accurately, relying on verified information.",image:"https://images.unsplash.com/photo-1512289984044-071903207f5d?auto=format&fit=crop&w=1000&q=85",date:"December 28, 2026"}
-];
-let articles=loadArticles();
-let activeCategory="All",editingId=null,adminActive=false,guestReads=0,hasAccount=false;
-function loadArticles(){try{const v=JSON.parse(localStorage.getItem("newflyer_articles"));return Array.isArray(v)&&v.length?v:starterArticles.slice()}catch(e){return starterArticles.slice()}}
-function saveArticles(){localStorage.setItem("newflyer_articles",JSON.stringify(articles))}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function safeImage(url){return /^https:\/\/[^\s"'<>]+$/i.test(url||"")?url:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80"}
-function renderStories(){
- const q=(document.getElementById("searchInput").value||"").toLowerCase();
- const list=articles.filter(a=>(activeCategory==="All"||a.category===activeCategory)&&(`${a.title} ${a.summary} ${a.category}`).toLowerCase().includes(q));
- document.getElementById("storyCount").textContent=list.length+" STORIES";
- document.getElementById("storyGrid").innerHTML=list.length?list.map(a=>`
- <article class="story" onclick="openArticle(${a.id})">
-  <img src="${esc(safeImage(a.image))}" alt="" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80'">
-  <div class="story-body"><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><div class="story-meta">${esc(a.date||"NEWFLYER")} · READ STORY →</div></div>
- </article>`).join(""):'<div class="empty">No stories found. Try another search or category.</div>';
- const featured=articles.find(a=>a.featured)||articles[0];
- if(featured){
-  document.getElementById("heroTitle").textContent=featured.title;
-  document.getElementById("heroDescription").textContent=featured.summary;
-  document.getElementById("heroTag").textContent=featured.category.toUpperCase();
-  document.getElementById("heroImage").src=safeImage(featured.image);
-  document.getElementById("heroMeta").textContent="NEWFLYER EDITORIAL DESK · "+(featured.date||"LATEST");
-  window.featuredId=featured.id;
- }
- document.getElementById("tickerText").textContent=articles.slice(0,5).map(a=>"✦ "+a.title).join("     ✦     ");
- document.getElementById("trendingList").innerHTML=articles.slice(0,4).map((a,i)=>`<div class="trend"><strong>0${i+1}</strong><div onclick="openArticle(${a.id})" style="cursor:pointer">${esc(a.title)}</div></div>`).join("");
-}
-function filterNews(category,button){
- activeCategory=category;
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- document.getElementById("sectionTitle").textContent=category==="All"?"Latest Aviation News":category+" News";
- renderStories();
- document.getElementById("storyGrid").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function openFeatured(){if(window.featuredId)openArticle(window.featuredId)}
-function openArticle(id){
- const a=articles.find(x=>x.id===id);if(!a)return;
- if(!hasAccount&&guestReads>=2){openModal("signupModal");return}
- if(!hasAccount)guestReads++;
- document.getElementById("articleContent").innerHTML=`
- <div class="category">${esc(a.category)}</div><h1>${esc(a.title)}</h1>
- <div class="story-meta">NEWFLYER EDITORIAL DESK · ${esc(a.date||"LATEST")}</div>
- <p style="font-size:18px;color:#627187">${esc(a.summary)}</p>
- <img src="${esc(safeImage(a.image))}" alt="">
- <div>${esc(a.body).split("\\n").map(p=>p.trim()?`<p>${p}</p>`:"").join("")}</div>
- <div class="notice">Newflyer demonstration: account and reading limits are stored in this browser only.</div>`;
- document.getElementById("articleView").classList.add("show");
-}
-function closeArticle(){document.getElementById("articleView").classList.remove("show")}
-function openModal(id){document.getElementById(id).classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
-function demoLogin(){
- const email=document.getElementById("loginEmail").value.trim(),pass=document.getElementById("loginPassword").value;
- document.getElementById("loginMessage").textContent=email&&pass?"Demo only: connect secure authentication to enable real sign-in.":"Please enter an email and password.";
-}
-function demoSignup(){
- const name=document.getElementById("signupName").value.trim(),email=document.getElementById("signupEmail").value.trim(),pass=document.getElementById("signupPassword").value;
- document.getElementById("signupMessage").textContent=name&&email&&pass?"Demo only: no real account was created. A secure account service is required.":"Please complete all fields.";
-}
-function subscribe(){
- const email=document.getElementById("newsletterEmail").value.trim();
- document.getElementById("newsletterMessage").textContent=email.includes("@")?"Demo preview: newsletter subscriptions are not connected yet.":"Please enter a valid email.";
-}
-function adminLogin(){
- document.getElementById("adminLoginMessage").textContent="Admin sign-in requires a secure server-side code check. This public demo does not accept real admin codes.";
-}
-function showAdminDemo(){
- adminActive=true;document.getElementById("site").style.display="none";
- document.getElementById("adminPanel").classList.add("show");renderAdminList();
-}
-function exitAdmin(){adminActive=false;document.getElementById("adminPanel").classList.remove("show");document.getElementById("site").style.display="block"}
-function publishArticle(){
- const title=document.getElementById("articleTitle").value.trim(),summary=document.getElementById("articleSummary").value.trim(),body=document.getElementById("articleBody").value.trim();
- if(!title||!summary||!body){document.getElementById("publishMessage").textContent="Please add a headline, summary and article body.";return}
- const article={id:editingId||Date.now(),title,category:document.getElementById("articleCategory").value,summary,body,image:document.getElementById("articleImage").value.trim(),date:new Date().toLocaleDateString(),featured:document.getElementById("featureCheck").checked};
- if(article.featured)articles.forEach(a=>a.featured=false);
- if(editingId){articles=articles.map(a=>a.id===editingId?article:a)}else{articles.unshift(article)}
- saveArticles();clearEditor();renderAdminList();renderStories();
- document.getElementById("publishMessage").textContent="Story saved in this browser preview.";
-}
-function renderAdminList(){
- document.getElementById("adminArticleList").innerHTML=articles.map(a=>`<div class="admin-list-item"><div><strong>${esc(a.title)}</strong><div style="font-size:11px;color:#9fb6ce">${esc(a.category)} ${a.featured?"· FEATURED":""}</div></div><div><button onclick="editArticle(${a.id})">EDIT</button> <button onclick="deleteArticle(${a.id})">DELETE</button></div></div>`).join("");
-}
-function editArticle(id){
- const a=articles.find(x=>x.id===id);if(!a)return;editingId=id;
- document.getElementById("articleTitle").value=a.title;document.getElementById("articleCategory").value=a.category;
- document.getElementById("articleSummary").value=a.summary;document.getElementById("articleBody").value=a.body;
- document.getElementById("articleImage").value=a.image||"";document.getElementById("featureCheck").checked=!!a.featured;
- document.getElementById("editorHeading").textContent="Edit story";
- document.getElementById("publishMessage").textContent="Editing: "+a.title;
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function deleteArticle(id){
- if(!confirm("Delete this story from this browser preview?"))return;
- articles=articles.filter(a=>a.id!==id);saveArticles();renderAdminList();renderStories();
-}
-function clearEditor(){
- editingId=null;
- ["articleTitle","articleSummary","articleBody","articleImage"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("featureCheck").checked=false;
- document.getElementById("editorHeading").textContent="Publish a new story";
-}
-document.addEventListener("keydown",e=>{
- if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){e.preventDefault();openModal("adminLoginModal")}
- if(e.key==="Escape"){closeArticle();document.querySelectorAll(".modal-bg").forEach(m=>m.classList.remove("show"))}
-});
-renderStories();
-</script>
-</body>
-</html>
+    /* Header & Nav */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(15,23,42,0.04);
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      user-select: none;
+    }
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--navy), var(--accent));
+      color: #fff;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s;
+    }
+    .brand-icon:active { transform: scale(0.9); }
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links button {
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .nav-links button:hover, .nav-links button.active {
+      background: var(--surface-alt);
+      color: var(--navy);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger { background: var(--breaking); color: #fff; }
+    .btn-danger:hover { opacity: 0.9; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+
+    .meter-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .meter-pill.limit { background: #fee2e2; color: #b91c1c; }
+
+    .mobile-menu-btn { display: none; font-size: 1.5rem; padding: 4px; color: var(--navy); }
+
+    /* Main Layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      min-height: calc(100vh - 220px);
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .hero-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 440px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      background: var(--navy);
+    }
+    .hero-card img {
+      width: 100%; height: 100%;
+      position: absolute; inset: 0;
+      transition: transform 0.4s ease;
+    }
+    .hero-card:hover img { transform: scale(1.03); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,25,44,0.95) 0%, rgba(11,25,44,0.45) 55%, transparent 100%);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+    .badge-airline { background: #0284c7; color: #fff; }
+    .badge-aircraft { background: #4f46e5; color: #fff; }
+    .badge-industry { background: #0f766e; color: #fff; }
+    .badge-safety { background: #dc2626; color: #fff; }
+    .badge-travel { background: #d97706; color: #fff; }
+    .badge-breaking { background: #dc2626; color: #fff; }
+
+    .hero-overlay h1 {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-overlay p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin-bottom: 14px;
+    }
+    .meta-line {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: var(--shadow);
+      flex: 1;
+      align-items: center;
+    }
+    .side-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .side-card img { width: 110px; height: 96px; border-radius: 8px; }
+    .side-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    /* Article Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .article-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .article-card img { width: 100%; height: 195px; }
+    .article-card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .article-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .article-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    /* Article Detail View */
+    .article-view {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    .article-view h1 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      line-height: 1.15;
+      color: var(--navy);
+      margin: 10px 0 14px;
+    }
+    .article-view .lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .article-view .hero-img {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 12px;
+      margin: 22px 0;
+    }
+    .article-content {
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      line-height: 1.85;
+      color: #1e293b;
+    }
+    .article-content p { margin-bottom: 18px; }
+
+    /* Comments & Moderation */
+    .comments-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .comment-card {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .comment-card.flagged {
+      border: 1px solid var(--breaking);
+      background: #fef2f2;
+    }
+
+    /* Newsroom Dashboard */
+    .dashboard-shell {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+    }
+    .dash-sidebar {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      height: fit-content;
+    }
+    .dash-sidebar h3 { font-size: 1rem; margin-bottom: 16px; color: #38bdf8; }
+    .dash-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dash-nav-btn:hover, .dash-nav-btn.active {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+    .dash-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stat-card .label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .stat-card .value { font-size: 1.7rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+
+    /* Tables & Forms */
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-alt); }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
+    textarea.form-control { min-height: 150px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(11,25,44,0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      font-size: 1.4rem; color: var(--text-muted);
+      width: 32px; height: 32px; border-radius: 50%;
+    }
+    .modal-close:hover { background: var(--surface-alt); }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .tab-btn {
+      flex: 1; padding: 10px; font-weight: 600; font-size: 0.88rem;
+      color: var(--text-muted); border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Strike Badges */
+    .strike-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .strike-0 { background: #dcfce7; color: #166534; }
+    .strike-1 { background: #fef3c7; color: #92400e; }
+    .strike-2 { background: #ffedd5; color: #9a3412; }
+    .strike-3 { background: #fee2e2; color: #991b1b; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.25s; z-index: 2000;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 40px 20px 28px;
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .hidden-trigger { cursor: pointer; user-select: none; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .articles-grid { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-shell { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--surface); flex-direction: column; padding: 12px 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: block; }
+      .articles-grid { grid-template-columns: 1fr; }
 
 
 
